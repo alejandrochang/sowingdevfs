@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import {
-  Avatar,
   Button,
   CssBaseline,
   TextField,
@@ -13,18 +12,11 @@ import {
   Container,
   Alert,
 } from '@mui/material';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
+import { ThemeProvider } from '@mui/material/styles';
+import theme from '../theme';
 import Copyright from '../components/Copyright';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-
-const defaultTheme = createTheme({
-  typography: {
-    body1: {
-      fontSize: '12px',
-    },
-  },
-});
 
 export default function SignIn() {
   const [error, setError] = useState<boolean>(false);
@@ -54,12 +46,10 @@ export default function SignIn() {
     }
   };
 
-  const ButtonStyle: React.CSSProperties = { backgroundColor: '#6AA761' };
-
   return (
-    <div className="main">
-      <ThemeProvider theme={defaultTheme}>
-        <Container component="main" maxWidth="xs">
+    <div className="auth-page">
+      <ThemeProvider theme={theme}>
+        <Container maxWidth="xs">
           <CssBaseline />
           <Box
             sx={{
@@ -78,7 +68,6 @@ export default function SignIn() {
                 {'Invalid Credentials'}
               </Alert>
             )}
-            <Avatar sx={{ m: 1, bgcolor: '#242631' }}></Avatar>
             <Typography component="h1" variant="h5">
               Sign in
             </Typography>
@@ -109,7 +98,6 @@ export default function SignIn() {
                 autoComplete="current-password"
               />
               <Button
-                style={ButtonStyle}
                 type="submit"
                 fullWidth
                 variant="contained"

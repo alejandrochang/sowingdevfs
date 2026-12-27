@@ -1,7 +1,6 @@
 'use client';
 
 import {
-  Avatar,
   Button,
   CssBaseline,
   TextField,
@@ -12,18 +11,11 @@ import {
   Container,
   Alert,
 } from '@mui/material';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
+import { ThemeProvider } from '@mui/material/styles';
+import theme from '../theme';
 import Copyright from '../components/Copyright';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-
-const defaultTheme = createTheme({
-  typography: {
-    body1: {
-      fontSize: '12px',
-    },
-  },
-});
 
 function SignUp() {
   const [error, setActiveError] = useState<boolean>(false);
@@ -85,9 +77,9 @@ function SignUp() {
     : 'User account already exists!';
   const callbackError = error ? setActiveError : setUserExistsError;
   return (
-    <div className="main">
-      <ThemeProvider theme={defaultTheme}>
-        <Container component="main" maxWidth="xs">
+    <div className="auth-page">
+      <ThemeProvider theme={theme}>
+        <Container maxWidth="xs">
           <CssBaseline />
           <Box sx={BoxStyle}>
             {(error || userExistsError) && (
@@ -99,7 +91,6 @@ function SignUp() {
                 {errorText}
               </Alert>
             )}
-            <Avatar sx={{ m: 1, bgcolor: '#242631' }}></Avatar>
             <Typography component="h1" variant="h5">
               Sign up
             </Typography>
@@ -168,7 +159,6 @@ function SignUp() {
                 </Grid>
               </Grid>
               <Button
-                style={ButtonStyle}
                 type="submit"
                 fullWidth
                 variant="contained"
@@ -204,7 +194,5 @@ const BoxStyle: React.CSSProperties = {
   flexDirection: 'column',
   alignItems: 'center',
 };
-
-const ButtonStyle: React.CSSProperties = { backgroundColor: '#6AA761' };
 
 export default SignUp;

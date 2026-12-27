@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import Image from 'next/image';
 import {
   Button,
   CssBaseline,
@@ -10,17 +9,10 @@ import {
   Card,
   CardContent,
 } from '@mui/material';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
-import SowingDevLogo from '../img/sowingDevWhite.png';
+import { ThemeProvider } from '@mui/material/styles';
+import theme from '../theme';
 import Copyright from '../components/Copyright';
 
-const defaultTheme = createTheme({
-  typography: {
-    body1: {
-      fontSize: '12px',
-    },
-  },
-});
 export default function PasswordReset() {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -28,26 +20,17 @@ export default function PasswordReset() {
   };
 
   const CardStyle: React.CSSProperties = {
-    width: '600px',
-    borderRadius: '8px',
+    maxWidth: '600px',
+    margin: '0 auto',
+    borderRadius: '16px',
     display: 'flex',
     justifyContent: 'center',
-    boxShadow:
-      'rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px',
-  };
-
-  const ButtonStyle: React.CSSProperties = {
-    backgroundColor: 'rgb(233 30 30)',
-  };
-  const ImageStyle: React.CSSProperties = {
-    marginTop: '30px',
-    marginRight: '20px',
-    borderRadius: '8px',
+    boxShadow: 'none',
   };
 
   return (
-    <ThemeProvider theme={defaultTheme}>
-      <div className="main">
+    <ThemeProvider theme={theme}>
+      <div className="auth-page">
         <Card sx={CardStyle}>
           <CardContent>
             <CssBaseline />
@@ -59,14 +42,9 @@ export default function PasswordReset() {
                 alignItems: 'center',
               }}
             >
-              <Image
-                style={ImageStyle}
-                src={SowingDevLogo}
-                width={200}
-                height={100}
-                alt="Sowing Dev Logo"
-              />
-              <br />
+              <Typography component="h1" variant="h5" gutterBottom>
+                Reset password
+              </Typography>
               <Typography variant="body2">
                 Please Enter your SowingDev associated Email:
               </Typography>
@@ -87,7 +65,6 @@ export default function PasswordReset() {
                   autoFocus
                 />
                 <Button
-                  style={ButtonStyle}
                   type="submit"
                   fullWidth
                   variant="contained"

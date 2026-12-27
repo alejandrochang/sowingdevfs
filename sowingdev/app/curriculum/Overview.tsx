@@ -57,7 +57,7 @@ const Overview: React.FC<OverviewProps> = (props) => {
                 <Typography variant="body2" gutterBottom>
                   {title}
                 </Typography>
-                <Typography variant="body2" paragraph>
+                <Typography component="div" variant="body2" paragraph>
                   {
                     content.map((sen) => {
                       return (

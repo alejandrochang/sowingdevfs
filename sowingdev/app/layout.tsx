@@ -1,13 +1,18 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Figtree, Literata } from 'next/font/google';
 import './globals.css';
 import Layout from './components/Layout';
 import { AuthProvider } from './Providers';
 
-const inter = Inter({ subsets: ['latin'] });
+const sans = Figtree({ subsets: ['latin'], variable: '--font-sans' });
+const serif = Literata({
+  subsets: ['latin'],
+  axes: ['opsz'],
+  variable: '--font-serif',
+});
 
 export const metadata: Metadata = {
-  title: 'Sowing Dev',
+  title: 'SowingDev',
   description: 'Building the next generation of engineers',
 };
 
@@ -17,8 +22,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+      <body>
         <AuthProvider>
           <Layout>{children}</Layout>
         </AuthProvider>

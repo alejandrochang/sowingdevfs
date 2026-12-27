@@ -26,7 +26,8 @@ const Content: React.FC<ContentProps> = ({ pageState }) => {
   };
 
   const Container: CSSProperties = {
-    padding: '120px',
+    padding: 'clamp(24px, 6vw, 96px)',
+    borderRadius: '16px',
     backgroundColor: ' #ffffff',
     position: 'relative',
   };

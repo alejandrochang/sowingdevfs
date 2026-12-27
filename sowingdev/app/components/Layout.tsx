@@ -1,13 +1,10 @@
-'use client';
+import Navigation from './Navigation';
 
-import Navbar from './Navigation';
-
-export default function Layout({ children }: { children: any }) {
-  const style = { height: '100vh'};
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Navbar />
-      <main style={style}>{children}</main>
+      <Navigation />
+      <main>{children}</main>
     </>
   );
 }

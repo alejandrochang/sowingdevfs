@@ -1,0 +1,417 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 92px var(--page-gutter) 0;
+  text-align: center;
+}
+
+.hero h1 {
+  max-width: 1100px;
+  margin-bottom: 28px;
+  font-size: clamp(42px, 5.6vw, 80px);
+  line-height: 1.0875;
+  letter-spacing: -0.024em;
+}
+
+.seedling {
+  display: block;
+  width: 450px;
+  max-width: 100%;
+  margin-top: 40px;
+}
+
+/* Timeline: a stem that thickens section by section towards the ground. */
+.timeline {
+  --stem-x: 50%;
+  --branch-gap: 53px;
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.section {
+  --stem-width: 7px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 160px;
+  padding: 0 var(--page-gutter) 110px;
+}
+
+.section:nth-of-type(2) {
+  --stem-width: 9px;
+}
+
+.section:nth-of-type(3) {
+  --stem-width: 11px;
+}
+
+.section:nth-of-type(4) {
+  --stem-width: 13px;
+  padding-bottom: 150px;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--stem-x);
+  width: var(--stem-width);
+  transform: translateX(-50%);
+  background: var(--stem);
+}
+
+.section::after,
+.skill::before {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 5px solid var(--stem);
+  border-radius: 50%;
+  background: var(--sky);
+  transform: translate(-50%, -50%);
+}
+
+.section::after {
+  top: 62px;
+  left: var(--stem-x);
+}
+
+.label {
+  padding-top: 34px;
+  text-align: right;
+}
+
+.label h2,
+.mission h2,
+.footer h2 {
+  font-size: clamp(34px, 3.2vw, 46px);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.label p {
+  margin-top: 8px;
+  font-size: clamp(18px, 1.42vw, 20.5px);
+  line-height: 1.5;
+}
+
+.portrait {
+  display: block;
+  width: 233px;
+  height: 233px;
+  margin: 32px 4px 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 44px;
+}
+
+.content h3,
+.promise {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(27px, 2.33vw, 33.5px);
+  font-weight: 450;
+  line-height: 1.33;
+  letter-spacing: -0.012em;
+}
+
+.promise {
+  font-size: clamp(26px, 2.27vw, 32.7px);
+  line-height: 1.36;
+}
+
+.lead {
+  font-size: clamp(20px, 1.53vw, 22px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.role {
+  font-weight: 600;
+}
+
+/* Expertise: a side shoot leaves the main stem and rejoins it. */
+.expertise .content {
+  gap: 52px;
+  padding-top: 178px;
+  padding-bottom: 18px;
+}
+
+.skill {
+  position: relative;
+}
+
+.skill h3 {
+  margin-bottom: 8px;
+}
+
+.skill::before {
+  top: 18px;
+  left: calc(var(--branch-gap) - 80px);
+  z-index: 2;
+  border-color: var(--leaf);
+}
+
+.branch {
+  position: absolute;
+  z-index: 1;
+  top: 62px;
+  bottom: 0;
+  left: var(--stem-x);
+  width: var(--branch-gap);
+  color: var(--leaf);
+}
+
+.branch::before {
+  content: '';
+  position: absolute;
+  top: 109px;
+  bottom: 117px;
+  right: 0;
+  width: 7px;
+  transform: translateX(50%);
+  background: var(--leaf);
+}
+
+.branch svg {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+  stroke-width: 7px;
+}
+
+.branchOut {
+  top: 0;
+  height: 110px;
+}
+
+.branchIn {
+  bottom: 0;
+  height: 118px;
+  transform: scaleX(-1);
+}
+
+/* Only used on small screens, where the stem runs down the left edge. */
+.stemIn,
+.stemOut {
+  display: none;
+}
+
+.mission {
+  position: relative;
+  overflow: hidden;
+  padding: 196px var(--page-gutter) 106px;
+  border-top: 18px solid var(--leaf);
+  background: var(--soil);
+  color: var(--cream);
+}
+
+.roots {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  max-width: 1440px;
+  transform: translateX(-50%);
+}
+
+.mission h2,
+.mission figure,
+.missionBody {
+  position: relative;
+  margin: 0 auto;
+}
+
+.mission h2,
+.mission figure {
+  max-width: 760px;
+  text-align: center;
+}
+
+.mission blockquote {
+  margin: 32px 0 20px;
+  color: var(--wheat);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 1.25;
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.mission figcaption {
+  font-weight: 600;
+}
+
+.missionBody {
+  display: grid;
+  gap: 22px;
+  max-width: 684px;
+  margin-top: 64px;
+}
+
+.footer {
+  border-top: 1px solid #685d55;
+  background: var(--soil-deep);
+  color: var(--cream);
+}
+
+.footerInner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 100px var(--page-gutter) 38px;
+}
+
+.contacts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 48px;
+  margin-top: 26px;
+  font-size: 20px;
+}
+
+.contacts h3 {
+  margin-bottom: 4px;
+  color: var(--leaf-light);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.contacts a {
+  text-underline-offset: 3px;
+}
+
+.contacts a:hover {
+  color: var(--wheat);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+
+.legal {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 84px;
+  font-size: 16px;
+}
+
+.legal strong {
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  .section {
+    column-gap: 140px;
+  }
+
+  .timeline {
+    --branch-gap: 44px;
+  }
+
+  .skill::before {
+    left: calc(var(--branch-gap) - 70px);
+  }
+
+  .mission {
+    padding-top: 46vw;
+  }
+}
+
+@media (max-width: 820px) {
+  .hero {
+    padding-top: 48px;
+  }
+
+  .hero h1 {
+    line-height: 1.05;
+  }
+
+  .timeline {
+    --stem-x: 28px;
+    --branch-gap: 24px;
+  }
+
+  .section {
+    grid-template-columns: 1fr;
+    padding: 0 var(--page-gutter) 72px 72px;
+  }
+
+  .section:nth-of-type(4) {
+    padding-bottom: 72px;
+  }
+
+  .section::after {
+    top: 56px;
+  }
+
+  .label {
+    text-align: left;
+  }
+
+  .portrait {
+    width: 180px;
+    height: 180px;
+    margin: 20px 0 0;
+  }
+
+  .content {
+    padding-top: 20px;
+  }
+
+  .expertise .content {
+    gap: 40px;
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+
+  .skill::before {
+    left: calc(var(--branch-gap) - 44px);
+  }
+
+  .branch {
+    top: 56px;
+  }
+
+  .stemIn,
+  .stemOut {
+    display: block;
+    position: relative;
+    left: var(--stem-x);
+    width: calc(50% - var(--stem-x));
+    height: 110px;
+    overflow: visible;
+    color: var(--stem);
+  }
+
+  .stemIn {
+    stroke-width: 7px;
+    transform: scaleX(-1);
+  }
+
+  .stemOut {
+    stroke-width: 13px;
+  }
+
+  .contacts {
+    grid-template-columns: 1fr;
+  }
+
+  .footerInner {
+    padding-top: 64px;
+  }
+}

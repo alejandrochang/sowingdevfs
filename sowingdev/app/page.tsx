@@ -1,9 +1,5 @@
-import Homepage from './components/Home';
+import Home from './components/Home';
 
-export default function App() {
-  return (
-    <div className="scroll-assist">
-      <Homepage />
-    </div>
-  );
+export default function Page() {
+  return <Home />;
 }
